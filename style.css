@@ -1,0 +1,191 @@
+/* --- HACKER TERMINAL STYLESHEET --- */
+:root {
+  --primary: #00ff41;    /* Classic Matrix Green */
+  --secondary: #008F11;  /* Darker Green */
+  --danger: #ff0000;     /* Critical Red */
+  --bg-dark: #000000;    /* Pure Black */
+  --bg-panel: rgba(0, 10, 0, 0.8);
+  --border: #00ff41;
+  --text-main: #00ff41;
+  --text-muted: #008F11;
+  --glow: 0 0 5px #00ff41, 0 0 10px #008F11;
+  
+  --font-code: 'Share Tech Mono', monospace;
+  --font-display: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-code);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+}
+
+/* Background effects */
+.flicker-layer {
+  position: absolute; top:0; left:0; width:100%; height:100%;
+  pointer-events: none; z-index: 10;
+  background: rgba(0, 255, 65, 0.02);
+  animation: flicker 0.15s infinite;
+}
+@keyframes flicker {
+  0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.9; }
+}
+
+.scanlines {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.3));
+  background-size: 100% 4px; z-index: 100; pointer-events: none; opacity: 0.5;
+}
+
+/* Boot Screen */
+.boot-screen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: var(--bg-dark);
+  z-index: 999; display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 20px; font-family: var(--font-code); text-shadow: 0 0 2px var(--primary);
+  transition: opacity 0.5s;
+}
+
+.boot-text-container {
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: 0.9rem; overflow: hidden;
+}
+
+.access-granted {
+  font-size: 3rem; color: var(--text-main); font-weight: bold;
+  margin-top: auto; margin-bottom: auto; text-align: center;
+  animation: blink 1s infinite alternate; text-shadow: var(--glow);
+}
+@keyframes blink { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+.hidden { display: none !important; }
+
+/* HUD Grid */
+.hud-container {
+  position: relative; z-index: 20; width: 100%; height: 100%;
+  display: grid; grid-template-columns: 300px 1fr 300px;
+  gap: 15px; padding: 15px;
+}
+
+/* Left & Right Panels */
+.hacker-panel { display: flex; flex-direction: column; gap: 15px; }
+
+.panel-header {
+  font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 2px;
+  border-bottom: 2px solid var(--border); padding-bottom: 5px; margin-bottom: 5px;
+  text-shadow: 0 0 5px var(--primary);
+}
+
+.panel-box {
+  background: var(--bg-panel); border: 1px solid var(--border);
+  padding: 10px; flex-grow: 1; overflow: hidden; position: relative;
+  box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.1);
+}
+
+/* Corner markers */
+.panel-box::before, .panel-box::after {
+  content: ''; position: absolute; width: 10px; height: 10px; border: 2px solid var(--primary);
+}
+.panel-box::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+.panel-box::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+/* Data Stream & Traceroute */
+.data-stream, .traceroute {
+  font-size: 0.75rem; color: var(--text-muted); line-height: 1.2;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.glitch-text p {
+  margin: 0; white-space: pre-wrap; word-break: break-all;
+}
+
+/* Diagnostics */
+.diagnostics { flex-grow: 0; height: 120px; }
+.stat-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px;}
+.stat-bar { height: 8px; border: 1px solid var(--border); margin-bottom: 10px; background: rgba(0,255,65,0.1); }
+.stat-fill { height: 100%; background: var(--primary); transition: width 0.1s; }
+.alert-text { color: var(--danger); font-weight:bold; text-shadow: 0 0 5px var(--danger); animation: blink 0.5s infinite; }
+
+/* Center Panel (Root Terminal & Artifact) */
+.center-panel { display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+
+.hud-header { text-align: center; margin-bottom: 15px; width: 100%; border-bottom: 1px dashed var(--primary); padding-bottom: 10px; }
+.sys-title { font-family: var(--font-display); font-size: 3rem; text-shadow: var(--glow); letter-spacing: 5px;}
+.sys-subtitle { font-size: 0.8rem; color: var(--danger); }
+
+/* Glitch CSS */
+.glitch { position: relative; }
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8;
+}
+.glitch::before {
+  left: 2px; text-shadow: -1px 0 red; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px; text-shadow: -1px 0 blue; clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim {
+  0% { clip: rect(10px, 9999px, 86px, 0); }
+  20% { clip: rect(41px, 9999px, 20px, 0); }
+  40% { clip: rect(15px, 9999px, 9px, 0); }
+  60% { clip: rect(61px, 9999px, 58px, 0); }
+  80% { clip: rect(13px, 9999px, 15px, 0); }
+  100% { clip: rect(80px, 9999px, 10px, 0); }
+}
+
+/* ASCII Skull Core */
+.core-module { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.ascii-art { font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.1; color: var(--primary); text-shadow: var(--glow); margin-bottom: 15px;}
+.core-status { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 2px; }
+
+/* The Terminal Module */
+.terminal-module { width: 100%; height: 35vh; background: rgba(0,0,0,0.9); border: 2px solid var(--border); display: flex; flex-direction: column; overflow: hidden; position: relative;}
+.terminal-header { background: var(--border); color: #000; padding: 2px 10px; font-weight: bold; font-family: var(--font-code); }
+
+.terminal-body { flex-grow: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.terminal-body::-webkit-scrollbar { width: 8px; }
+.terminal-body::-webkit-scrollbar-track { background: #000; border-left: 1px solid var(--secondary); }
+.terminal-body::-webkit-scrollbar-thumb { background: var(--primary); }
+
+.log-entry { font-size: 0.9rem; word-break: break-all; line-height: 1.3; }
+.log-prefix { font-weight: bold; margin-right: 10px; color: #fff; }
+.sys-log { color: var(--secondary); }
+.user-log { color: #fff; text-shadow: none; }
+.ai-log { color: var(--primary); text-shadow: var(--glow); }
+
+.terminal-input-area { display: flex; border-top: 1px dashed var(--secondary); padding: 5px 10px; align-items: center; background: #000; }
+.input-wrapper { flex-grow: 1; display: flex; align-items: center; position: relative; }
+.input-prefix { color: var(--danger); margin-right: 10px; font-weight: bold; }
+
+input[type="text"] { flex-grow: 1; background: transparent; border: none; outline: none; color: #fff; font-family: var(--font-code); font-size: 1rem; }
+input[type="text"]::placeholder { color: transparent; } /* Real hackers don't need placeholders */
+
+.blinking-cursor { animation: blink 1s step-end infinite; color: var(--primary); font-size: 1.2rem; }
+
+/* Buttons */
+button { background: transparent; border: 1px solid var(--primary); color: var(--primary); font-family: var(--font-display); font-size: 1.2rem; padding: 5px 10px; cursor: pointer; transition: all 0.2s; }
+button:hover { background: var(--primary); color: #000; box-shadow: var(--glow); }
+
+.stt-btn { margin-right: 10px; }
+.send-btn { margin-left: 10px; }
+
+.stt-btn.listening { background: var(--danger); color: #000; border-color: var(--danger); animation: pulseDanger 0.5s infinite alternate; }
+@keyframes pulseDanger { from { box-shadow: 0 0 5px var(--danger); } to { box-shadow: 0 0 20px var(--danger); } }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hud-container { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; height: 100dvh; overflow-y: auto; display: block; }
+  .hacker-panel { display: none; } /* Hide complicated stuff on mobile */
+  .center-panel { height: 100%; }
+}

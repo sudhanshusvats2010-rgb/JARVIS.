@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRITICAL MAINFRAME OVERRIDE</title>
+  
+  <!-- Fonts: VT323 for retro terminal, Share Tech Mono for code readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="hacker-body">
+
+  <!-- The Matrix Digital Rain -->
+  <canvas id="matrix-rain"></canvas>
+
+  <!-- Fullscreen Scanlines & Nuke Overlay -->
+  <div class="scanlines"></div>
+  <div class="flicker-layer"></div>
+  <div class="nuke-overlay" id="nuke-screen">
+      <h1>MELTDOWN INITIATED</h1>
+      <p>FATAL ERROR: DESTRUCT SEQUENCE ENGAGED</p>
+  </div>
+
+  <!-- Intrusive Boot Sequence -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-text-container" id="boot-log">
+      <!-- Fast chaotic log entries here -->
+    </div>
+    <div class="access-granted hidden" id="access-msg">> ROOT ACCESS GRANTED_</div>
+  </div>
+
+  <!-- Main System Container -->
+  <div class="hud-container hidden" id="hud-container">
+    
+    <!-- Left Pane: Hex Dumps -->
+    <aside class="panel hacker-panel left-panel">
+      <div class="panel-header glitch-text" data-text=">> PACKET_DUMP">>> PACKET_DUMP --sniff -A</div>
+      <div class="panel-box data-stream" id="data-stream">
+        <!-- JS filled rapid hex scrolling -->
+      </div>
+      <div class="panel-box diagnostics">
+        <div class="stat-row"><span>CPU.USAGE:</span><span id="cpu-stat" class="alert-text">99%</span></div>
+        <div class="stat-bar"><div class="stat-fill" id="cpu-fill" style="width: 99%; background: var(--danger);"></div></div>
+      </div>
+    </aside>
+
+    <!-- Center Pane: The Skull & Root Terminal -->
+    <main class="center-panel">
+      
+      <header class="hud-header">
+        <div class="sys-title glitch" data-text="SYSTEM_OVERRIDE">SYSTEM_OVERRIDE</div>
+        <div class="sys-subtitle">ENCRYPTION BREACH LEVEL 9</div>
+      </header>
+      
+      <!-- ASCII Art Core -->
+      <section class="core-module" id="core-module">
+        <div class="ascii-art" id="skull-art">
+<pre class="skull-pre">
+        .ed"""" """$$$$be.
+      -"           ^""**$$$e.
+    ."                   '$$$c
+   /                      "4$$b
+  d  3                      $$$$
+  $  *                   .$$$$$$
+ .$  ^c           $$$$$e$$$$$$$$.
+ d$L  4.         4$$$$$$$$$$$$$$b
+ $$$b tP       44$$$$$$$$$$$$$$$$
+ $$$$.$$P        $$$$$$$$$$$$$$$$
+  $$$$$$b        ^$$$$$$$$$$$$$$$
+   "$$$$$b        "$$$$$$$$$$$$$P
+     "$$$$b.      ^$$$$$$$$$$$$"
+        "**$$$bec.. .""""***""""
+</pre>
+        </div>
+        <div class="core-status" id="core-status">COMMAND PROMPT ACTIVE</div>
+      </section>
+
+      <!-- The Real Interaction Terminal -->
+      <section class="terminal-module">
+        <div class="terminal-header">
+          <span>root@kali:~# ./exploit.sh | Type 'help' for commands</span>
+        </div>
+        
+        <div class="terminal-body" id="chat-box">
+          <div class="log-entry sys-log">
+             <span class="log-prefix">SYSTEM:</span> Interactive shell bound to port 22. Type 'help' to list commands.
+          </div>
+        </div>
+
+        <div class="terminal-input-area">
+          <div class="input-wrapper">
+            <span class="input-prefix">root@target:~#</span>
+            <input type="text" id="user-input" placeholder="Enter payload..." autocomplete="off">
+            <span class="blinking-cursor">█</span>
+          </div>
+          <button class="send-btn" onclick="executeCommand()" id="send-btn" title="Execute Payload">
+            [RUN]
+          </button>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Right Pane: Live Surveillance -->
+    <aside class="panel hacker-panel right-panel">
+      <div class="panel-header glitch-text" data-text=">> TARGET_FEED">>> TARGET_FEED --cam 1</div>
+      
+      <div class="panel-box camera-box">
+        <div class="cam-overlay">
+           <div class="crosshair"></div>
+           <span class="rec-dot"></span> [REC] 
+           <div class="face-box">TARGET ACQUIRED</div>
+        </div>
+        <video id="webcam-feed" class="night-vision" autoplay playsinline muted></video>
+      </div>
+
+      <div class="panel-box operations">
+        <div class="panel-header" style="border:none;">THREAT_LOGS</div>
+        <ul class="threat-list" id="threat-log">
+           <li>[!] Camera hijacked.</li>
+           <li class="alert-text">[DANGER] Facial Rec. Active</li>
+           <li>[OK] Stealth persistent</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
